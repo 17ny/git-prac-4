@@ -155,3 +155,14 @@ def print_diagonals(array):
     anti_diag = [array[i, last - i] for i in range(n)]
     print("Главная диагональ: ", " ".join(map(str, main_diag)))
     print("Побочная диагональ:", " ".join(map(str, anti_diag)))
+
+
+def sum_above_main_diagonal(array):
+    """Задание 9. Сумма элементов выше главной диагонали."""
+    rows, cols = array.shape
+    above = array[np.triu_indices(rows, k=1, m=cols)]
+    if above.size == 0:
+        print("Выше главной диагонали нет элементов, сумма равна 0.")
+        return
+    print("Элементы выше главной диагонали:", *above)
+    print("Сумма:", above.sum())
