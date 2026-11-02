@@ -98,3 +98,20 @@ def create_array(state):
         if choice == "3":
             return
         print("Ошибка: введите число от 1 до 3.")
+
+def format_array(array):
+    """Возвращает массив в виде выровненного текста."""
+    width = max(len(str(x)) for x in array.flat)
+    return "\n".join(
+        "  ".join(str(x).rjust(width) for x in row) for row in array
+    )
+
+def show_array(state):
+    """Пункт 3. Выводит созданный массив на экран."""
+    array = state["array"]
+    if array is None:
+        print("Массив ещё не создан (пункт 2).")
+        return
+    rows, cols = array.shape
+    print(f"Массив {rows} x {cols} (строк x столбцов):")
+    print(format_array(array))
