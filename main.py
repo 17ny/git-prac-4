@@ -1,6 +1,16 @@
-"""Практическая работа 4, вариант 10."""
+"""Практическая работа №4. Работа с ветками в Git.
+
+Консольная программа для работы с двумерным массивом (вариант 10).
+Функции варианта: задания 7, 9, 26, 29, 31.
+"""
+
 import textwrap
+
 import numpy as np
+
+
+# ===== Вспомогательные функции ввода =====
+
 
 def read_int(prompt, min_value=None, max_value=None):
     """Запрашивает целое число, пока не будет введено корректное."""
@@ -19,36 +29,8 @@ def read_int(prompt, min_value=None, max_value=None):
             continue
         return value
 
-def print_menu():
-    """Выводит главное меню."""
-    print()
-    print("=== Главное меню ===")
-    print("1. Ввод размера массива")
-    print("2. Создание массива")
-    print("3. Просмотр созданного массива")
-    print("4. Выполнение функций")
-    print("5. Выход")
 
-def main():
-    """Главный цикл программы."""
-    state = {"rows": 0, "cols": 0, "array": None}
-    while True:
-        print_menu()
-        choice = input("Выберите пункт меню: ").strip()
-        if choice == "1":
-            input_size(state)
-        elif choice == "2":
-            create_array(state)
-        elif choice == "3":
-            show_array(state)
-        elif choice == "4":
-            run_functions(state)
-        elif choice == "5":
-            print("Работа программы завершена.")
-            break
-        else:
-            print("Ошибка: такого пункта меню нет. Введите число от 1 до 5.")
-
+# ===== Пункт 1. Ввод размера массива =====
 
 
 def input_size(state):
@@ -60,6 +42,10 @@ def input_size(state):
     state["array"] = None
     print(f"Размер задан: {rows} x {cols} (строк x столбцов).")
 
+
+# ===== Пункт 2. Создание массива =====
+
+
 def fill_manually(state):
     """Заполняет массив значениями, введёнными пользователем."""
     rows, cols = state["rows"], state["cols"]
@@ -70,11 +56,13 @@ def fill_manually(state):
     state["array"] = array
     print("Массив создан вручную.")
 
+
 def fill_randomly(state):
     """Заполняет массив случайными числами от 0 до 100."""
     shape = (state["rows"], state["cols"])
     state["array"] = np.random.randint(0, 101, size=shape)
     print("Массив заполнен случайными целыми числами от 0 до 100.")
+
 
 def create_array(state):
     """Пункт 2. Создание массива: вручную, автоматически или назад."""
@@ -98,12 +86,17 @@ def create_array(state):
             return
         print("Ошибка: введите число от 1 до 3.")
 
+
+# ===== Пункт 3. Просмотр массива =====
+
+
 def format_array(array):
     """Возвращает массив в виде выровненного текста."""
     width = max(len(str(x)) for x in array.flat)
     return "\n".join(
         "  ".join(str(x).rjust(width) for x in row) for row in array
     )
+
 
 def show_array(state):
     """Пункт 3. Выводит созданный массив на экран."""
@@ -116,35 +109,7 @@ def show_array(state):
     print(format_array(array))
 
 
-def wait_back():
-    """Показывает пункт «Назад» и ждёт, пока пользователь его выберет."""
-    print()
-    print("0. Назад")
-    while input("Выберите пункт: ").strip() != "0":
-        print("Ошибка: для возврата введите 0.")
-
-def run_functions(state):
-    """Пункт 4. Меню функций варианта 10."""
-    array = state["array"]
-    if array is None:
-        print("Массив ещё не создан (пункт 2).")
-        return
-    while True:
-        print()
-        print("--- Выполнение функций ---")
-        for key, (title, _) in FUNCTIONS.items():
-            print(textwrap.fill(f"{key}) {title}", width=78,
-                                subsequent_indent="   "))
-        print("0. Назад")
-        choice = input("Выберите функцию: ").strip().lower()
-        if choice == "0":
-            return
-        if choice not in FUNCTIONS:
-            print("Ошибка: введите букву от a до e или 0.")
-            continue
-        print()
-        FUNCTIONS[choice][1](array)
-        wait_back()
+# ===== Пункт 4. Выполнение функций =====
 
 
 def print_diagonals(array):
@@ -203,3 +168,105 @@ def sum_positive_in_rows_without_zero(array):
     else:
         print("Строк без нулевых элементов нет.")
     print("Сумма положительных элементов этих строк:", total)
+
+
+def wait_back():
+    """Показывает пункт «Назад» и ждёт, пока пользователь его выберет."""
+    print()
+    print("0. Назад")
+    while input("Выберите пункт: ").strip() != "0":
+        print("Ошибка: для возврата введите 0.")
+
+
+FUNCTIONS = {
+    "a": (
+        "Напечатать главную и побочную диагонали двумерного массива "
+        "(задание 7).",
+        print_diagonals,
+    ),
+    "b": (
+        "Вычислить сумму элементов массива, расположенных выше главной "
+        "диагонали (задание 9).",
+        sum_above_main_diagonal,
+    ),
+    "c": (
+        "Найти минимальный элемент среди максимальных элементов строк "
+        "и определить номер строки и столбца такого элемента "
+        "(задание 26).",
+        min_of_row_maxima,
+    ),
+    "d": (
+        "Заменить все элементы, меньшие суммы элементов первой строки, "
+        "на эту сумму (задание 29).",
+        replace_by_first_row_sum,
+    ),
+    "e": (
+        "Вычислить сумму положительных элементов, которые стоят в строках "
+        "без нулевых элементов (задание 31).",
+        sum_positive_in_rows_without_zero,
+    ),
+}
+
+
+def run_functions(state):
+    """Пункт 4. Меню функций варианта 10."""
+    array = state["array"]
+    if array is None:
+        print("Массив ещё не создан (пункт 2).")
+        return
+    while True:
+        print()
+        print("--- Выполнение функций ---")
+        for key, (title, _) in FUNCTIONS.items():
+            print(textwrap.fill(f"{key}) {title}", width=78,
+                                subsequent_indent="   "))
+        print("0. Назад")
+        choice = input("Выберите функцию: ").strip().lower()
+        if choice == "0":
+            return
+        if choice not in FUNCTIONS:
+            print("Ошибка: введите букву от a до e или 0.")
+            continue
+        print()
+        FUNCTIONS[choice][1](array)
+        wait_back()
+
+
+# ===== Главное меню и точка входа =====
+
+
+def print_menu():
+    """Выводит главное меню."""
+    print()
+    print("=== Главное меню ===")
+    print("1. Ввод размера массива")
+    print("2. Создание массива")
+    print("3. Просмотр созданного массива")
+    print("4. Выполнение функций")
+    print("5. Выход")
+
+
+def main():
+    """Главный цикл программы."""
+    state = {"rows": 0, "cols": 0, "array": None}
+    while True:
+        print_menu()
+        choice = input("Выберите пункт меню: ").strip()
+        if choice == "1":
+            input_size(state)
+        elif choice == "2":
+            create_array(state)
+        elif choice == "3":
+            show_array(state)
+        elif choice == "4":
+            run_functions(state)
+        elif choice == "5":
+            print("Работа программы завершена.")
+            break
+        else:
+            print("Ошибка: такого пункта меню нет. Введите число от 1 до 5.")
+
+
+if __name__ == "__main__":
+    main()
+
