@@ -166,3 +166,13 @@ def sum_above_main_diagonal(array):
         return
     print("Элементы выше главной диагонали:", *above)
     print("Сумма:", above.sum())
+
+
+def min_of_row_maxima(array):
+    """Задание 26. Минимум среди максимумов строк и его позиция."""
+    row_max = array.max(axis=1)
+    row = int(row_max.argmin())
+    col = int(array[row].argmax())
+    print("Максимумы строк:", *row_max)
+    print("Минимальный из них:", row_max[row])
+    print(f"Позиция элемента: строка {row}, столбец {col}")
