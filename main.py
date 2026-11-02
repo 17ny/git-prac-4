@@ -145,3 +145,13 @@ def run_functions(state):
         print()
         FUNCTIONS[choice][1](array)
         wait_back()
+
+
+def print_diagonals(array):
+    """Задание 7. Печатает главную и побочную диагонали массива."""
+    n = min(array.shape)
+    last = array.shape[1] - 1
+    main_diag = [array[i, i] for i in range(n)]
+    anti_diag = [array[i, last - i] for i in range(n)]
+    print("Главная диагональ: ", " ".join(map(str, main_diag)))
+    print("Побочная диагональ:", " ".join(map(str, anti_diag)))
