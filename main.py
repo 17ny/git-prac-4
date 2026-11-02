@@ -2,8 +2,19 @@
 import textwrap
 import numpy as np
 
-def read_int(prompt):
-    return int(input(prompt))
+def read_int(prompt, min_value=None):
+    """Запрашивает целое число, пока не будет введено корректное."""
+    while True:
+        text = input(prompt).strip()
+        try:
+            value = int(text)
+        except ValueError:
+            print("Ошибка: нужно ввести целое число.")
+            continue
+        if min_value is not None and value < min_value:
+            print(f"Ошибка: число должно быть не меньше {min_value}.")
+            continue
+        return value
 
 def print_menu():
     """Выводит главное меню."""
@@ -37,3 +48,11 @@ def main():
 if __name__ == "__main__":
     main()
 
+def input_size(state):
+    """Пункт 1. Запрашивает размер массива (ширину и высоту)."""
+    print("--- Ввод размера массива ---")
+    cols = read_int("Элементов по ширине (столбцов): ", min_value=1)
+    rows = read_int("Элементов по высоте (строк): ", min_value=1)
+    state["rows"], state["cols"] = rows, cols
+    state["array"] = None
+    print(f"Размер задан: {rows} x {cols} (строк x столбцов).")
