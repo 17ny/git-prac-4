@@ -176,3 +176,14 @@ def min_of_row_maxima(array):
     print("Максимумы строк:", *row_max)
     print("Минимальный из них:", row_max[row])
     print(f"Позиция элемента: строка {row}, столбец {col}")
+
+
+def replace_by_first_row_sum(array):
+    """Задание 29. Замена элементов, меньших суммы первой строки."""
+    first_sum = array[0].sum()
+    result = array.copy()
+    result[result < first_sum] = first_sum
+    print("Сумма элементов первой строки:", first_sum)
+    print("Результат замены:")
+    print(format_array(result))
+    print("(исходный массив не изменён)")
