@@ -49,8 +49,6 @@ def main():
         else:
             print("Ошибка: такого пункта меню нет. Введите число от 1 до 5.")
 
-if __name__ == "__main__":
-    main()
 
 
 def input_size(state):
@@ -116,3 +114,34 @@ def show_array(state):
     rows, cols = array.shape
     print(f"Массив {rows} x {cols} (строк x столбцов):")
     print(format_array(array))
+
+
+def wait_back():
+    """Показывает пункт «Назад» и ждёт, пока пользователь его выберет."""
+    print()
+    print("0. Назад")
+    while input("Выберите пункт: ").strip() != "0":
+        print("Ошибка: для возврата введите 0.")
+
+def run_functions(state):
+    """Пункт 4. Меню функций варианта 10."""
+    array = state["array"]
+    if array is None:
+        print("Массив ещё не создан (пункт 2).")
+        return
+    while True:
+        print()
+        print("--- Выполнение функций ---")
+        for key, (title, _) in FUNCTIONS.items():
+            print(textwrap.fill(f"{key}) {title}", width=78,
+                                subsequent_indent="   "))
+        print("0. Назад")
+        choice = input("Выберите функцию: ").strip().lower()
+        if choice == "0":
+            return
+        if choice not in FUNCTIONS:
+            print("Ошибка: введите букву от a до e или 0.")
+            continue
+        print()
+        FUNCTIONS[choice][1](array)
+        wait_back()
