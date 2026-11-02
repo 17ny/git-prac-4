@@ -2,7 +2,7 @@
 import textwrap
 import numpy as np
 
-def read_int(prompt, min_value=None):
+def read_int(prompt, min_value=None, max_value=None):
     """Запрашивает целое число, пока не будет введено корректное."""
     while True:
         text = input(prompt).strip()
@@ -13,6 +13,9 @@ def read_int(prompt, min_value=None):
             continue
         if min_value is not None and value < min_value:
             print(f"Ошибка: число должно быть не меньше {min_value}.")
+            continue
+        if max_value is not None and value > max_value:
+            print(f"Ошибка: число должно быть не больше {max_value}.")
             continue
         return value
 
@@ -48,6 +51,7 @@ def main():
 if __name__ == "__main__":
     main()
 
+
 def input_size(state):
     """Пункт 1. Запрашивает размер массива (ширину и высоту)."""
     print("--- Ввод размера массива ---")
@@ -56,3 +60,41 @@ def input_size(state):
     state["rows"], state["cols"] = rows, cols
     state["array"] = None
     print(f"Размер задан: {rows} x {cols} (строк x столбцов).")
+
+def fill_manually(state):
+    """Заполняет массив значениями, введёнными пользователем."""
+    rows, cols = state["rows"], state["cols"]
+    array = np.zeros((rows, cols), dtype=int)
+    for i in range(rows):
+        for j in range(cols):
+            array[i, j] = read_int(f"Элемент [{i}][{j}]: ")
+    state["array"] = array
+    print("Массив создан вручную.")
+
+def fill_randomly(state):
+    """Заполняет массив случайными числами от 0 до 100."""
+    shape = (state["rows"], state["cols"])
+    state["array"] = np.random.randint(0, 101, size=shape)
+    print("Массив заполнен случайными целыми числами от 0 до 100.")
+
+def create_array(state):
+    """Пункт 2. Создание массива: вручную, автоматически или назад."""
+    if state["rows"] == 0:
+        print("Сначала задайте размер массива (пункт 1).")
+        return
+    while True:
+        print()
+        print("--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите вариант: ").strip()
+        if choice == "1":
+            fill_manually(state)
+            return
+        if choice == "2":
+            fill_randomly(state)
+            return
+        if choice == "3":
+            return
+        print("Ошибка: введите число от 1 до 3.")
