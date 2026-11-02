@@ -187,3 +187,19 @@ def replace_by_first_row_sum(array):
     print("Результат замены:")
     print(format_array(result))
     print("(исходный массив не изменён)")
+
+
+def sum_positive_in_rows_without_zero(array):
+    """Задание 31. Сумма положительных элементов в строках без нулей."""
+    total = 0
+    rows_used = []
+    for i, row in enumerate(array):
+        if np.any(row == 0):
+            continue
+        total += row[row > 0].sum()
+        rows_used.append(i)
+    if rows_used:
+        print("Строки без нулевых элементов:", *rows_used)
+    else:
+        print("Строк без нулевых элементов нет.")
+    print("Сумма положительных элементов этих строк:", total)
